@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://assets.cdn.filesafe.space/PaQLVCFdAcOZA0liSWn6/media/6a6a2522c0edd70fbc773933.webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=1797342070">
+<link rel="stylesheet" href="../styles.css?v=1797343081">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HairSalon", "name": "LOOK Hair Extensions", "telephone": "+56977675271", "email": "contacto.lookhair@gmail.com", "image": "https://assets.cdn.filesafe.space/PaQLVCFdAcOZA0liSWn6/media/6a6a2522c0edd70fbc773933.webp", "sameAs": ["https://www.instagram.com/lookhairchile/"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:00", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "20:00"}], "address": {"@type": "PostalAddress", "streetAddress": "Apumanque, Av. Manquehue Sur 31, piso 2, local 374", "addressLocality": "Las Condes", "addressRegion": "Región Metropolitana", "addressCountry": "CL"}}</script>
 </head>
 <body>
@@ -45,7 +45,16 @@ document.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('cl
   <p class="actions"><a class="btn small gold" href="https://www.instagram.com/lookhairchile/" target="_blank" rel="noopener">Seguir en Instagram</a><button class="igno" type="button">Ahora no</button></p></div>
 </aside>
 <a class="float" href="https://wa.me/56977675271?text=Hola%20LOOK%2C%20quiero%20saber%20las%20fechas%20y%20el%20temario%20de%20los%20cursos." target="_blank" rel="noopener">WhatsApp</a>
-<script>if(new Date()>=new Date(2027,0,1))document.querySelectorAll(".seasonal").forEach(e=>e.remove())</script>
+<script>(function(){var n=new Date();if(n>=new Date(2027,0,1))document.querySelectorAll(".seasonal").forEach(function(e){e.remove()});if(n>=new Date(2027,0,4))document.querySelectorAll(".seasonal-ny").forEach(function(e){e.remove()})})()</script>
+<script>(function(){var f=document.querySelector(".fest");if(!f)return;var sl=[].slice.call(f.querySelectorAll(".fslide")),n=sl.length,d=f.querySelector(".fdots"),i=0,tm;
+if(n<2){f.classList.add("single");return}
+sl.forEach(function(_,k){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Ir al bloque "+(k+1));b.onclick=function(){go(k,1)};d.appendChild(b)});
+function go(k,u){i=(k+n)%n;sl.forEach(function(e,j){e.classList.toggle("on",j===i)});[].forEach.call(d.children,function(e,j){e.classList.toggle("on",j===i)});if(u)play()}
+function play(){clearInterval(tm);if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;tm=setInterval(function(){go(i+1)},8000)}
+f.querySelector(".prev").onclick=function(){go(i-1,1)};f.querySelector(".next").onclick=function(){go(i+1,1)};
+f.addEventListener("mouseenter",function(){clearInterval(tm)});f.addEventListener("mouseleave",play);
+var x0=null;f.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});f.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1),1);x0=null});
+go(0);play()})()</script>
 <script>(function(){var b=document.querySelector(".burger"),n=document.getElementById("menu");if(!b)return;function t(o){document.body.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Cerrar menú":"Abrir menú")}b.addEventListener("click",function(){t(!document.body.classList.contains("open"))});n.addEventListener("click",function(e){if(e.target.closest("a"))t(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")t(false)});window.addEventListener("resize",function(){if(innerWidth>980)t(false)})})()</script>
 <script>(function(){var K="look_ig",t=document.getElementById("igtoast");if(!t)return;try{var v=+localStorage.getItem(K)||0;if(Date.now()-v<2592e6)return}catch(e){}
 var t0=Date.now(),done=false;function stop(){done=true;try{localStorage.setItem(K,Date.now())}catch(e){}t.classList.remove("on");setTimeout(function(){t.hidden=true},400)}
