@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://assets.cdn.filesafe.space/PaQLVCFdAcOZA0liSWn6/media/6a6a2522c0edd70fbc773933.webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1797341571">
+<link rel="stylesheet" href="styles.css?v=1797342070">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HairSalon", "name": "LOOK Hair Extensions", "telephone": "+56977675271", "email": "contacto.lookhair@gmail.com", "image": "https://assets.cdn.filesafe.space/PaQLVCFdAcOZA0liSWn6/media/6a6a2522c0edd70fbc773933.webp", "sameAs": ["https://www.instagram.com/lookhairchile/"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:00", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "20:00"}], "address": {"@type": "PostalAddress", "streetAddress": "Apumanque, Av. Manquehue Sur 31, piso 2, local 374", "addressLocality": "Las Condes", "addressRegion": "Región Metropolitana", "addressCountry": "CL"}}</script>
 </head>
 <body>
@@ -44,10 +44,9 @@
 <script>(function(){var b=document.querySelector(".burger"),n=document.getElementById("menu");if(!b)return;function t(o){document.body.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Cerrar menú":"Abrir menú")}b.addEventListener("click",function(){t(!document.body.classList.contains("open"))});n.addEventListener("click",function(e){if(e.target.closest("a"))t(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")t(false)});window.addEventListener("resize",function(){if(innerWidth>980)t(false)})})()</script>
 <script>(function(){var K="look_ig",t=document.getElementById("igtoast");if(!t)return;try{var v=+localStorage.getItem(K)||0;if(Date.now()-v<2592e6)return}catch(e){}
 var t0=Date.now(),done=false;function stop(){done=true;try{localStorage.setItem(K,Date.now())}catch(e){}t.classList.remove("on");setTimeout(function(){t.hidden=true},400)}
-function show(){if(done||!t.hidden||document.body.classList.contains("open"))return;t.hidden=false;requestAnimationFrame(function(){t.classList.add("on")})}
+function show(){if(done||!t.hidden||document.body.classList.contains("open"))return;t.hidden=false;setTimeout(function(){t.classList.add("on")},40)}
 function pct(){return (scrollY+innerHeight)/Math.max(1,document.documentElement.scrollHeight)}
-addEventListener("scroll",function(){var s=(Date.now()-t0)/1e3;if((s>=20&&pct()>.4)||(s>=8&&pct()>.8))show()},{passive:true});
-setTimeout(function(){if(pct()>.3)show()},45000);
+var iv=setInterval(function(){if(done){clearInterval(iv);return}var s=(Date.now()-t0)/1e3;if((s>=12&&pct()>.3)||(s>=6&&pct()>.75)||s>=30)show()},1000);
 document.addEventListener("mouseout",function(e){if(!e.relatedTarget&&e.clientY<5&&Date.now()-t0>15000)show()});
 t.querySelector(".igx").onclick=stop;t.querySelector(".igno").onclick=stop;t.querySelector("a").addEventListener("click",function(){setTimeout(stop,200)})})()</script>
 <script>document.addEventListener('submit',function(e){var f=e.target.closest('form[data-wa]');if(!f)return;e.preventDefault();
