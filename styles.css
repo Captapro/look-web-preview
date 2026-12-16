@@ -665,4 +665,5 @@ body{background:#fff}
 body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 body.open .mbar{display:none}
 }
+img[src$="real-coleta.jpg"]{object-position:80% 50%!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
