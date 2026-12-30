@@ -1,0 +1,78 @@
+/* LOOK — Asesoría web (página /asesoria/). Todo bajo .asx para no chocar con styles.css */
+.asx{padding:clamp(28px,5vw,64px) var(--pad);max-width:1240px;margin:0 auto}
+.asx-intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}
+.asx-intro .kicker{color:var(--gold);font:600 .74rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.asx-intro p{max-width:620px;color:var(--muted);margin-top:10px}
+.asx-free{border:1px solid var(--gold);color:var(--ink);padding:8px 14px;font:600 .72rem/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.asx-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border:1px solid var(--line);background:#fff;min-height:640px}
+.asx-photo{position:relative;overflow:hidden;background:var(--soft)}
+.asx-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:asx-img 1.3s cubic-bezier(.22,1,.36,1) both}
+.asx-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 26px;color:var(--paper);background:linear-gradient(transparent,#121212d9)}
+.asx-photo figcaption strong{display:block;font:300 1.45rem/1.2 var(--serif);text-transform:uppercase;letter-spacing:.06em}
+.asx-photo figcaption span{display:block;margin-top:8px;font-size:.9rem;color:var(--on-dark)}
+.asx-panel{display:flex;flex-direction:column;min-width:0;padding:22px 24px 18px;max-height:760px}
+.asx-head{position:relative;display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.asx-head::after{content:"";position:absolute;bottom:-1px;left:0;width:26%;height:2px;opacity:0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.asx-head.is-writing::after{opacity:1;animation:asx-line 1.7s ease-in-out infinite}
+.asx-avatar{width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none;transition:box-shadow .2s,transform .2s}
+.asx-avatar img{width:34px;height:auto}
+.asx-head.is-writing .asx-avatar{box-shadow:0 0 0 4px #b5965c33;transform:scale(1.035)}
+.asx-head h2{font-size:1rem;letter-spacing:.08em}
+.asx-head p{font-size:.8rem;color:var(--muted)}
+.asx-mini{margin-left:auto;background:none;border:1px solid var(--line);padding:8px 12px;font:500 .78rem var(--sans);cursor:pointer;color:var(--ink)}
+.asx-mini:hover{border-color:var(--ink)}
+.asx-dialog{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:18px 2px;min-height:380px;overscroll-behavior:contain}
+.asx-bubble{max-width:88%;padding:12px 15px;font-size:.95rem;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;flex-shrink:0}
+.asx-bubble.guide,.asx .typing{align-self:flex-start;background:var(--soft);border:1px solid var(--line)}
+.asx-bubble.answer{align-self:flex-end;background:var(--ink);color:var(--paper)}
+.asx-bubble.new.guide{animation:asx-in .32s cubic-bezier(.22,1,.36,1) both}
+.asx-bubble.new.answer{animation:asx-ans .32s cubic-bezier(.22,1,.36,1) both}
+.asx .cursor::after{content:"";width:1px;height:1em;display:inline-block;vertical-align:-.12em;margin-left:2px;background:var(--gold);animation:asx-caret .85s step-end infinite}
+.asx .typing{display:flex;align-items:center;gap:5px;min-height:42px;padding:10px 14px;flex-shrink:0}
+.asx .typing span{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:asx-dots 1s ease-in-out infinite}
+.asx .typing span:nth-child(2){animation-delay:.12s}.asx .typing span:nth-child(3){animation-delay:.24s}
+.asx .typing small{font-size:.75rem;color:var(--muted);margin-left:6px}
+.asx-skip{align-self:flex-start;background:none;border:0;padding:0;font:500 .78rem var(--sans);color:var(--muted);text-decoration:underline;cursor:pointer;flex-shrink:0}
+.asx-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:4px;flex-shrink:0}
+.asx-choice{display:flex;align-items:center;min-height:48px;padding:11px 14px;text-align:left;background:#fff;border:1px solid var(--line);color:var(--ink);font:500 .9rem/1.35 var(--sans);cursor:pointer;text-decoration:none;
+  transition:border-color .18s,box-shadow .18s,transform .18s;animation:asx-enter .38s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(min(var(--i,0),5)*45ms)}
+.asx-choice:hover{border-color:var(--gold);box-shadow:0 4px 12px #201b100c;transform:translateY(-1px)}
+.asx-choice:active{transform:scale(.985)}
+.asx-choice.main{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.asx-choice:focus-visible,.asx-mini:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.asx-foot{display:flex;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.asx-foot .btn{flex:1;min-width:0}
+.asx-foot button:disabled,.asx-mini:disabled{opacity:.4;cursor:default}
+.asx-send{display:grid;gap:12px;padding:18px;border:1px solid var(--gold);background:var(--paper);flex-shrink:0;animation:asx-enter .4s cubic-bezier(.22,1,.36,1) both}
+.asx-recap-t{font:600 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.asx-recap{margin:-4px 0 4px 18px;font-size:.88rem;color:var(--muted)}
+.asx-send label{display:grid;gap:5px;font:500 .82rem var(--sans)}
+.asx-send input{font:400 1rem var(--sans);padding:12px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%}
+.asx-send input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.asx-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.asx-err{color:#8a2d1f;font-size:.88rem}.asx-err a{color:inherit;font-weight:600}
+.asx-legal{font-size:.76rem;color:var(--muted);line-height:1.5}
+.asx-ok{padding:16px 18px;border-left:3px solid var(--gold);background:var(--paper);flex-shrink:0}
+.asx-ok p{font-size:.9rem;color:var(--muted);margin-top:4px}
+.asx-note{font-size:.74rem;color:var(--muted);margin-top:10px}
+.asx-info{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px;font-size:.86rem;color:var(--muted)}
+.asx-info strong{color:var(--ink)}
+.asx-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+@keyframes asx-img{from{opacity:.25;transform:scale(1.045)}to{opacity:1;transform:none}}
+@keyframes asx-in{from{opacity:0;transform:translate(-7px,3px)}to{opacity:1;transform:none}}
+@keyframes asx-ans{from{opacity:0;transform:translateX(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes asx-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes asx-line{0%{transform:translateX(-110%)}100%{transform:translateX(390%)}}
+@keyframes asx-dots{0%,70%,100%{opacity:.45;transform:none}35%{opacity:1;transform:translateY(-3px)}}
+@keyframes asx-caret{50%{opacity:0}}
+@media(max-width:860px){
+  .asx{padding-top:20px}.asx-intro{display:block;margin-bottom:16px}.asx-intro p:not(.kicker),.asx-free{display:none}
+  .asx-grid{grid-template-columns:1fr;min-height:0}
+  .asx-photo{height:120px}.asx-photo img{object-position:50% 22%!important}
+  .asx-photo figcaption{padding:18px}.asx-photo figcaption strong{font-size:1.15rem}.asx-photo figcaption span{display:none}
+  .asx-panel{padding:16px 14px 14px;max-height:none}
+  .asx-dialog{min-height:360px;max-height:62vh}
+  .asx-bubble{max-width:94%;font-size:.92rem}
+  .asx-options{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.asx *,.asx *::before,.asx *::after{animation:none!important;transition:none!important}}
